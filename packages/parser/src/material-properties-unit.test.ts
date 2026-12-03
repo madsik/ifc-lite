@@ -4,7 +4,7 @@
 
 /**
  * A property inside a material property set reports its own `Unit` the same
- * way a property in an ordinary property set does (#ISSUE): `unit`,
+ * way a property in an ordinary property set does (#12550): `unit`,
  * `unitSiScale` and, for a unit with an offset, `unitSiOffset`. Without them
  * a reader cannot tell 200 mm from 200 in the project unit.
  */
@@ -71,7 +71,7 @@ function unitFields(p: { name: string; unit?: string; unitSiScale?: number; unit
   return { name: p.name, unit: p.unit, unitSiScale: p.unitSiScale, unitSiOffset: p.unitSiOffset };
 }
 
-describe('material property sets report a property own Unit (#ISSUE)', () => {
+describe('material property sets report a property own Unit (#12550)', () => {
   for (const schema of ['IFC4', 'IFC2X3'] as const) {
     it(`reports a millimetre own unit on a material property (${schema})`, async () => {
       const thickness = materialProps(await parse(ifc(schema))).find((p) => p.name === 'Thickness');

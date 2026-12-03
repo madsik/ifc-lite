@@ -6,7 +6,7 @@
  * A property in a material property set (IfcMaterialProperties, IFC2X3
  * IfcExtendedMaterialProperties) that declares its OWN `Unit` is in that
  * unit, as for an ordinary property set (#7395), and IDS compares it in SI
- * (#ISSUE). 200 with its own millimetre unit in a metre project is 0.2 m,
+ * (#12550). 200 with its own millimetre unit in a metre project is 0.2 m,
  * not 200 m.
  */
 
@@ -107,7 +107,7 @@ async function status(source: string, idsXml: string) {
 const sv = (v: string) => `<simpleValue>${v}</simpleValue>`;
 const atMost = (v: string) => `<xs:restriction base="xs:double"><xs:maxInclusive value="${v}"/></xs:restriction>`;
 
-describe('IDS bridge honours a material property own Unit (#ISSUE)', () => {
+describe('IDS bridge honours a material property own Unit (#12550)', () => {
   for (const schema of ['IFC4', 'IFC2X3'] as const) {
     it(`converts a material property with its own millimetre unit to metres (${schema})`, async () => {
       expect((await prop(ifc(schema), MATERIAL, 'Thickness'))?.value).toBeCloseTo(0.2, 12);

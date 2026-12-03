@@ -153,7 +153,7 @@ function getMaterialPropertyIndex(store: IfcDataStore, view?: MaterialProperties
                 copyParsedExtras(entry, pv);
                 // The property's own Unit, read as an ordinary property set reads
                 // it (extractPsetsFromIds); without it a reader takes the value in
-                // the project unit (#ISSUE). The unit records come from the source.
+                // the project unit (#12550). The unit records come from the source.
                 const unit = store.source?.length
                     ? resolvePropertyUnit(store, extractor, propEntity.type, propAttrs, pv.dataType)
                     : undefined;

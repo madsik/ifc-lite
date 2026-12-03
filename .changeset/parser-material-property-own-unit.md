@@ -3,7 +3,7 @@
 "@ifc-lite/ids": patch
 ---
 
-A property in a material property set now reports its own `Unit` (#ISSUE). `extractMaterialPropertiesOnDemand` and `extractMaterialPropertiesForMaterialId` read `IfcMaterialProperties` and the IFC2X3 `IfcExtendedMaterialProperties`. Their entries now carry `unit`, `unitSiScale` and `unitSiOffset`, as the entries of `extractPropertiesOnDemand` already do. An entry gets these keys only when its property declares a `Unit`; other entries are unchanged.
+A property in a material property set now reports its own `Unit` (#12550). `extractMaterialPropertiesOnDemand` and `extractMaterialPropertiesForMaterialId` read `IfcMaterialProperties` and the IFC2X3 `IfcExtendedMaterialProperties`. Their entries now carry `unit`, `unitSiScale` and `unitSiOffset`, as the entries of `extractPropertiesOnDemand` already do. An entry gets these keys only when its property declares a `Unit`; other entries are unchanged.
 
 - A unit the reader can resolve gives its symbol and scale, for example `mm` and `0.001`. A unit with an offset, such as a degree Fahrenheit, also gives `unitSiOffset`.
 - A unit it cannot resolve gives the reference as `unit` (`#99`) and no scale. That covers a dangling reference and a unit of another kind than the value, such as an area unit on a length.
